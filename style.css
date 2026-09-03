@@ -1,119 +1,122 @@
+/* --- Root Variables & Reset --- */
+:root {
+    --bg-cream-light: #fffcf7; /* لون كريمي فاتح جداً */
+    --bg-gold-gradient: linear-gradient(135deg, #fffcf7 0%, #f3e5c9 100%); /* تدرج من الكريمي للذهبي الفاتح */
+    --gold-primary: #c5a059; /* لون ذهبي مطابقة للوجو */
+    --gold-light-bg: #f9f0e0; /* لون خلفية الأيقونات الذهبية */
+    --text-dark: #333333; /* رمادي غامق للنصوص الرئيسية */
+    --text-sub: #666666; /* رمادي متوسط للنصوص الفرعية */
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
 }
 
 body {
-    background: linear-gradient(135deg, #1b3b42 0%, #0d2126 100%);
+    /* تطبيق تدرج الخلفية الذهبي */
+    background: var(--bg-gold-gradient);
     min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
     padding: 20px;
+    font-family: 'Poppins', sans-serif;
 }
 
-.phone-container {
+.main-wrapper {
     width: 100%;
-    max-width: 420px;
-    background: transparent;
+    max-width: 480px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 20px 10px;
 }
 
-/* Profile Header Styles */
+/* --- Profile Header Styles --- */
 .profile-header {
     text-align: center;
-    margin-bottom: 30px;
+    margin-bottom: 40px;
 }
 
-.avatar-wrapper {
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    overflow: hidden;
-    margin: 0 auto 15px auto;
-    border: 3px solid rgba(255, 255, 255, 0.3);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-    
-    /* === إضافة حركة النبض المستمرة للوجو === */
-    animation: pulseLogo 2s infinite ease-in-out;
+.logo-container {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%; /* تجعل الحاضنة دائرية تماماً */
+    margin: 0 auto 20px auto;
+    background: #ffffff;
+    box-shadow: 0 10px 30px rgba(197, 160, 89, 0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* مهم جداً لقص أي أجزاء خارج الدائرة */
+    border: 3px solid #c5a059; /* إطار ذهبي جمالي اختياري حول اللوجو */
 }
 
-/* تصميم حركة النبض (يكبر ويصغر بسلاسة) */
-@keyframes pulseLogo {
-    0% {
-        transform: scale(1);
-        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4);
-    }
-    50% {
-        transform: scale(1.06);
-        box-shadow: 0 0 20px 5px rgba(255, 255, 255, 0.2);
-    }
-    100% {
-        transform: scale(1);
-        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
-    }
-}
-
-.avatar-wrapper img {
+.logo-img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: cover; /* يضمن ملء الدائرة بالكامل دون تشويه شكل الصورة */
 }
 
 .clinic-name {
-    color: #ffffff;
-    font-size: 20px;
-    font-weight: 600;
-    margin-bottom: 5px;
+    color: var(--gold-primary); /* النص الرئيسي باللون الذهبي */
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 1px;
 }
 
 .doctor-name {
-    color: #a3c1cb;
-    font-size: 15px;
+    color: var(--text-sub); /* النص الفرعي رمادي */
+    font-size: 16px;
     font-weight: 400;
+    margin-top: 5px;
+    letter-spacing: 0.5px;
 }
 
-/* Links Section */
+/* --- Links Section --- */
 .links-section {
     width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 15px;
-    margin-bottom: 35px;
+    gap: 18px;
+    margin-bottom: 40px;
 }
 
 .link-card {
     background: #ffffff;
     display: flex;
     align-items: center;
-    padding: 14px 20px;
-    border-radius: 12px;
+    padding: 16px 20px;
+    border-radius: 16px;
     text-decoration: none;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.03); /* ظل ناعم جداً */
+    transition: all 0.3s ease;
+    border: 1px solid rgba(197, 160, 89, 0.1); /* حدود ذهبية خفيفة جداً */
 }
 
 .link-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 8px 25px rgba(197, 160, 89, 0.15); /* زيادة الظل عند التحويم */
 }
 
 .icon-box {
-    width: 40px;
-    height: 40px;
-    background: #f0f4f5;
-    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-right: 15px;
-    color: #2c5e68;
-    font-size: 18px;
+    margin-right: 18px;
+    flex-shrink: 0;
+}
+
+/* === تعديل لون خلفية الأيقونات === */
+.gold-accent {
+    background-color: var(--gold-light-bg); /* خلفية ذهبية فاتحة */
+    color: var(--gold-primary); /* الأيقونة نفسها ذهبية */
+    font-size: 20px;
 }
 
 .text-box {
@@ -122,36 +125,24 @@ body {
 }
 
 .text-box .title {
-    color: #333333;
-    font-size: 15px;
+    color: var(--text-dark);
+    font-size: 16px;
     font-weight: 600;
+    margin-bottom: 2px;
 }
 
 .text-box .subtitle {
-    color: #777777;
+    color: var(--text-sub);
     font-size: 13px;
     font-weight: 400;
+    line-height: 1.4;
+    word-break: break-word; /* لضمان عدم خروج النص الطويل */
 }
 
-/* Footer Social Icons */
-.footer-social {
-    display: flex;
-    gap: 20px;
-    margin-bottom: 20px;
-}
-
-.footer-social a {
-    color: #a3c1cb;
-    font-size: 18px;
-    transition: color 0.2s ease;
-}
-
-.footer-social a:hover {
-    color: #ffffff;
-}
-
+/* --- Footer Copyright --- */
 .footer-copyright {
-    color: #72939d;
+    color: var(--text-sub); /* لون النص رمادي فاتح */
     font-size: 12px;
     text-align: center;
+    opacity: 0.7;
 }
