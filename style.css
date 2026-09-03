@@ -36,8 +36,27 @@ body {
     border-radius: 50%;
     overflow: hidden;
     margin: 0 auto 15px auto;
-    border: 3px solid rgba(255, 255, 255, 0.2);
+    border: 3px solid rgba(255, 255, 255, 0.3);
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    
+    /* === إضافة حركة النبض المستمرة للوجو === */
+    animation: pulseLogo 2s infinite ease-in-out;
+}
+
+/* تصميم حركة النبض (يكبر ويصغر بسلاسة) */
+@keyframes pulseLogo {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4);
+    }
+    50% {
+        transform: scale(1.06);
+        box-shadow: 0 0 20px 5px rgba(255, 255, 255, 0.2);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+    }
 }
 
 .avatar-wrapper img {
